@@ -1,0 +1,247 @@
+{
+  "shots": [
+    {
+      "shot_id": "01",
+      "scene_id": "SC01",
+      "time_range": {"start_sec": 0, "end_sec": 3},
+      "time_of_day": "傍晚",
+      "shot_type": "空境",
+      "shot_size": "远景",
+      "camera_move": "缓慢推进",
+      "assets": ["场景1", "道具1"],
+      "frame_action": "咖啡馆内，窗边空座位，桌上放着半杯拿铁，夕阳从窗外照入，在桌面投下长影",
+      "lighting": "傍晚自然侧逆光，暖灰色调",
+      "screen_text": null,
+      "speech": [],
+      "duration": 3
+    },
+    {
+      "shot_id": "02",
+      "scene_id": "SC01",
+      "time_range": {"start_sec": 3, "end_sec": 7},
+      "time_of_day": "傍晚",
+      "shot_type": "对话",
+      "shot_size": "中景",
+      "camera_move": "缓慢推进",
+      "assets": ["人物1", "场景1", "道具1"],
+      "frame_action": "林小满独自坐在窗边，低头搅动咖啡，神情平静",
+      "lighting": "傍晚自然侧逆光，暖灰色调，窗玻璃有轻微反光",
+      "screen_text": null,
+      "speech": [],
+      "duration": 4
+    },
+    {
+      "shot_id": "03",
+      "scene_id": "SC01",
+      "time_range": {"start_sec": 7, "end_sec": 10},
+      "time_of_day": "傍晚",
+      "shot_type": "对话",
+      "shot_size": "中近景",
+      "camera_move": "缓慢推进",
+      "assets": ["人物1", "场景1", "道具1"],
+      "frame_action": "林小满低头搅动咖啡，停顿后抬眼看向对面",
+      "lighting": "傍晚自然侧逆光，暖灰色调",
+      "screen_text": null,
+      "speech": [],
+      "duration": 3
+    },
+    {
+      "shot_id": "04",
+      "scene_id": "SC01",
+      "time_range": {"start_sec": 10, "end_sec": 13},
+      "time_of_day": "傍晚",
+      "shot_type": "调度",
+      "shot_size": "中景",
+      "camera_move": "跟随",
+      "assets": ["人物1", "人物2", "场景1"],
+      "frame_action": "陈默走进画面，在林小满对面坐下，两人对视",
+      "lighting": "傍晚自然侧逆光，暖灰色调",
+      "screen_text": null,
+      "speech": [],
+      "duration": 3
+    },
+    {
+      "shot_id": "05",
+      "scene_id": "SC01",
+      "time_range": {"start_sec": 13, "end_sec": 15},
+      "time_of_day": "傍晚",
+      "shot_type": "对话",
+      "shot_size": "近景",
+      "camera_move": "缓慢推进",
+      "assets": ["人物1", "场景1"],
+      "frame_action": "林小满看向陈默，表情平静，开口说话",
+      "lighting": "傍晚自然侧逆光，暖灰色调",
+      "screen_text": null,
+      "speech": [
+        {
+          "type": "dialogue",
+          "speaker": "林小满",
+          "text": "我们分手吧。"
+        }
+      ],
+      "duration": 2
+    },
+    {
+      "shot_id": "06",
+      "scene_id": "SC01",
+      "time_range": {"start_sec": 15, "end_sec": 17},
+      "time_of_day": "傍晚",
+      "shot_type": "对话",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "assets": ["人物2", "场景1"],
+      "frame_action": "陈默表情震惊，看向林小满",
+      "lighting": "傍晚自然侧逆光，暖灰色调",
+      "screen_text": null,
+      "speech": [
+        {
+          "type": "dialogue",
+          "speaker": "陈默",
+          "text": "什么？"
+        }
+      ],
+      "duration": 2
+    },
+    {
+      "shot_id": "07",
+      "scene_id": "SC01",
+      "time_range": {"start_sec": 17, "end_sec": 20},
+      "time_of_day": "傍晚",
+      "shot_type": "对话",
+      "shot_size": "近景",
+      "camera_move": "缓慢推进",
+      "assets": ["人物1", "场景1"],
+      "frame_action": "林小满抬眼看向陈默，眼神平静中带着一丝疲惫",
+      "lighting": "傍晚自然侧逆光，暖灰色调，边缘光轻微勾轮廓",
+      "screen_text": null,
+      "speech": [
+        {
+          "type": "os",
+          "speaker": "林小满",
+          "speaker_suffix": "V.O.",
+          "text": "她其实早就知道会有这一天。"
+        }
+      ],
+      "duration": 3
+    },
+    {
+      "shot_id": "08",
+      "scene_id": "SC01",
+      "time_range": {"start_sec": 20, "end_sec": 24},
+      "time_of_day": "傍晚",
+      "shot_type": "对话",
+      "shot_size": "近景",
+      "camera_move": "缓慢右摇",
+      "assets": ["人物2", "场景1"],
+      "frame_action": "陈默沉默，转头看向窗外，夕阳的光映在他脸上",
+      "lighting": "傍晚自然侧逆光，暖橙色调，面部半明半暗",
+      "screen_text": null,
+      "speech": [],
+      "duration": 4
+    },
+    {
+      "shot_id": "09",
+      "scene_id": "SC02",
+      "time_range": {"start_sec": 24, "end_sec": 28},
+      "time_of_day": "傍晚→入夜",
+      "shot_type": "空境",
+      "shot_size": "远景",
+      "camera_move": "缓慢横移",
+      "assets": ["场景1"],
+      "frame_action": "窗外，城市的灯光渐渐亮起，街灯一盏盏点亮，与夕阳余晖交织",
+      "lighting": "从暖橙色渐变到冷蓝色，城市灯光点点",
+      "screen_text": null,
+      "speech": [],
+      "duration": 4
+    },
+    {
+      "shot_id": "10",
+      "scene_id": "SC02",
+      "time_range": {"start_sec": 28, "end_sec": 31},
+      "time_of_day": "入夜",
+      "shot_type": "调度",
+      "shot_size": "全景",
+      "camera_move": "跟随",
+      "assets": ["人物1", "道具3", "场景1", "场景2"],
+      "frame_action": "林小满站起身，拿起包，转身穿过咖啡馆走向门口",
+      "lighting": "店内暖光，窗外冷调，形成冷暖对比",
+      "screen_text": null,
+      "speech": [],
+      "duration": 3
+    },
+    {
+      "shot_id": "11",
+      "scene_id": "SC02",
+      "time_range": {"start_sec": 31, "end_sec": 33},
+      "time_of_day": "入夜",
+      "shot_type": "对话",
+      "shot_size": "中近景",
+      "camera_move": "固定",
+      "assets": ["人物1", "场景2"],
+      "frame_action": "林小满站在门口，回头看了一眼，表情平静",
+      "lighting": "店内暖光打在脸上，门外冷调背景",
+      "screen_text": null,
+      "speech": [
+        {
+          "type": "dialogue",
+          "speaker": "林小满",
+          "text": "再见。"
+        }
+      ],
+      "duration": 2
+    },
+    {
+      "shot_id": "12",
+      "scene_id": "SC02",
+      "time_range": {"start_sec": 33, "end_sec": 36},
+      "time_of_day": "入夜",
+      "shot_type": "调度",
+      "shot_size": "全景",
+      "camera_move": "跟随",
+      "assets": ["人物1", "场景2"],
+      "frame_action": "林小满推开玻璃门，走出咖啡馆，消失在街角",
+      "lighting": "店内暖光与门外街灯冷光交织",
+      "screen_text": null,
+      "speech": [],
+      "duration": 3
+    },
+    {
+      "shot_id": "13",
+      "scene_id": "SC02",
+      "time_range": {"start_sec": 36, "end_sec": 39},
+      "time_of_day": "入夜",
+      "shot_type": "对话",
+      "shot_size": "中景",
+      "camera_move": "缓慢拉开",
+      "assets": ["人物2", "场景1", "道具1"],
+      "frame_action": "陈默坐在原位，没有回头，神情落寞",
+      "lighting": "店内灯光，窗外街灯，冷暖交织",
+      "screen_text": null,
+      "speech": [],
+      "duration": 3
+    },
+    {
+      "shot_id": "14",
+      "scene_id": "SC02",
+      "time_range": {"start_sec": 39, "end_sec": 42},
+      "time_of_day": "入夜",
+      "shot_type": "空境",
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "assets": ["场景1", "道具1"],
+      "frame_action": "桌上，半杯拿铁渐渐冷掉，表面光泽暗淡",
+      "lighting": "顶光，冷色调，静物感",
+      "screen_text": null,
+      "speech": [],
+      "duration": 3
+    }
+  ],
+  "metadata": {
+    "total_shots": 14,
+    "total_duration": 42,
+    "scenes": [
+      {"scene_id": "SC01", "shot_count": 8, "duration": 24},
+      {"scene_id": "SC02", "shot_count": 6, "duration": 18}
+    ]
+  }
+}

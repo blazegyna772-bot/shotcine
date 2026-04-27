@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Groups",
+  "description": "export 阶段的分组方案，由 LLM 在 export 子流程中生成，工具读取后导出 grouped_prompts.csv",
+  "type": "object",
+  "required": ["groups"],
+  "properties": {
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["group_id", "shot_ids"],
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "pattern": "^G\\d{2,}$",
+            "description": "分组标识，格式如 G01、G02"
+          },
+          "shot_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^\\d{2,}$" },
+            "minItems": 1,
+            "description": "本组包含的 shot_id 列表，按顺序排列"
+          },
+          "note": {
+            "type": "string",
+            "description": "可选备注，说明分组依据（情绪段、场景连续性等）"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "episode": { "type": "string" },
+        "total_groups": { "type": "integer" },
+        "generated_at": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

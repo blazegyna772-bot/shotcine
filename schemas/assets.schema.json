@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Assets",
+  "type": "object",
+  "required": ["characters", "scenes", "props"],
+  "properties": {
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "name", "gender", "age", "appearance", "outfit"],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^人物\\d+(-[\\u4e00-\\u9fa5\\w]+)?$",
+            "description": "历史字段名沿用 asset_id，实际表示内部资产标识；提示词引用时写成 @+asset_id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "资产真实名称；提示词正文中正常书写该名称"
+          },
+          "base_asset": {
+            "type": "string",
+            "pattern": "^人物\\d+$",
+            "description": "可选，用于标记该资产与哪个角色主资产相关"
+          },
+          "gender": {
+            "type": "string",
+            "enum": ["男", "女", "未知"]
+          },
+          "age": {
+            "type": "string"
+          },
+          "appearance": {
+            "type": "string",
+            "minLength": 10
+          },
+          "outfit": {
+            "type": "string",
+            "minLength": 5
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "name", "description", "visual_elements", "time_of_day", "lighting"],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^场景\\d+$",
+            "description": "历史字段名沿用 asset_id，实际表示内部资产标识；提示词引用时写成 @+asset_id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "资产真实名称；提示词正文中正常书写该名称"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 5
+          },
+          "visual_elements": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "场景内对画面有影响的固定视觉元素"
+          },
+          "time_of_day": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lighting": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "name"],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^道具\\d+$",
+            "description": "历史字段名沿用 asset_id，实际表示内部资产标识；提示词引用时写成 @+asset_id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "资产真实名称；提示词正文中正常书写该名称"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "total_characters": {
+          "type": "integer"
+        },
+        "total_scenes": {
+          "type": "integer"
+        },
+        "total_props": {
+          "type": "integer"
+        },
+        "extracted_at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shots",
+  "type": "object",
+  "required": ["shots"],
+  "properties": {
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "scene_id",
+          "time_range",
+          "shot_type",
+          "shot_size",
+          "camera_move",
+          "assets",
+          "frame_action",
+          "lighting",
+          "screen_text",
+          "speech",
+          "duration"
+        ],
+        "properties": {
+          "shot_id": {
+            "type": "string",
+            "pattern": "^\\d{2,}$"
+          },
+          "scene_id": {
+            "type": "string",
+            "pattern": "^SC\\d{2}$"
+          },
+          "time_range": {
+            "type": "object",
+            "required": ["start_sec", "end_sec"],
+            "properties": {
+              "start_sec": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_sec": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "time_of_day": {
+            "type": "string"
+          },
+          "shot_type": {
+            "type": "string",
+            "enum": ["空境", "对话", "行动冲突", "打斗", "调度"]
+          },
+          "shot_size": {
+            "type": "string",
+            "enum": ["大远景", "远景", "全景", "中景", "中近景", "近景", "特写"]
+          },
+          "camera_move": {
+            "type": "string",
+            "enum": [
+              "固定",
+              "缓慢推进",
+              "快速推进",
+              "缓慢拉开",
+              "快速拉开",
+              "缓慢左摇",
+              "缓慢右摇",
+              "缓慢横移",
+              "跟随",
+              "手持跟随",
+              "缓慢升起",
+              "缓慢下降",
+              "缓慢环绕",
+              "快速环绕",
+              "快速摇摄"
+            ]
+          },
+          "assets": {
+            "type": "array",
+            "description": "本镜头涉及的内部资产标识列表；至少包含一个场景资产；生成提示词时再转换为 @资产标识",
+            "minItems": 1,
+            "contains": {
+              "type": "string",
+              "pattern": "^场景\\d+$"
+            },
+            "items": {
+              "type": "string",
+              "pattern": "^(人物\\d+(-[\\u4e00-\\u9fa5\\w]+)?|场景\\d+|道具\\d+)$"
+            }
+          },
+          "frame_action": {
+            "type": "string",
+            "minLength": 5
+          },
+          "lighting": {
+            "type": "string"
+          },
+          "screen_text": {
+            "type": ["string", "null"],
+            "description": "画面内可见文字（手机屏幕、纸张、牌匾、招牌等）；无则写 null"
+          },
+          "speech": {
+            "type": "array",
+            "description": "按剧本顺序记录本镜头中的台词/OS条目；无台词时使用空数组",
+            "items": {
+              "type": "object",
+              "required": ["type", "text"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["dialogue", "os"]
+                },
+                "speaker": {
+                  "type": ["string", "null"],
+                  "description": "说话人；纯旁白或无明确说话人时可为 null"
+                },
+                "speaker_suffix": {
+                  "type": ["string", "null"],
+                  "description": "说话人后缀，如 V.O. / O.S.；仅在原文需要保留时填写"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "dialogue"
+                      }
+                    },
+                    "required": ["type"]
+                  },
+                  "then": {
+                    "required": ["speaker"],
+                    "properties": {
+                      "speaker": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "镜头时长（秒）；业务规则上必须等于 time_range.end_sec - time_range.start_sec"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "total_shots": {
+          "type": "integer"
+        },
+        "total_duration": {
+          "type": "integer"
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scene_id": {
+                "type": "string",
+                "pattern": "^SC\\d{2}$"
+              },
+              "shot_count": {
+                "type": "integer"
+              },
+              "duration": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

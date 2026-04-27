@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Prompts",
+  "type": "object",
+  "required": ["prompts"],
+  "properties": {
+    "prompts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "image_prompt", "video_prompt"],
+        "properties": {
+          "shot_id": {
+            "type": "string",
+            "pattern": "^\\d{2,}$"
+          },
+          "image_prompt": {
+            "type": "string",
+            "minLength": 20,
+            "description": "单镜头图片提示词；首行统一引用资产，后续正文正常写资产名称"
+          },
+          "video_prompt": {
+            "type": "string",
+            "minLength": 40,
+            "pattern": "^### 镜头\\d+（\\d+-\\d+s）[\\s\\S]*",
+            "description": "单镜头视频提示词；必须包含镜头标题"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "total_prompts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "episode": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
